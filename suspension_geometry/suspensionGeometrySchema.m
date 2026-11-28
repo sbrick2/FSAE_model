@@ -1,0 +1,13 @@
+function schema = suspensionGeometrySchema()
+%SUSPENSIONGEOMETRYSCHEMA Canonical hardpoint order and connectivity.
+schema.Names = ["UpperWishboneFront"; "UpperWishboneRear"; "UpperWishboneOuter"; ...
+    "LowerWishboneFront"; "LowerWishboneRear"; "LowerWishboneOuter"; ...
+    "TieRodInner"; "TieRodOuter"; "WheelCenter"; "WheelAxisPoint"];
+schema.Labels = ["上叉臂前内点"; "上叉臂后内点"; "上叉臂外球头"; ...
+    "下叉臂前内点"; "下叉臂后内点"; "下叉臂外球头"; ...
+    "横拉杆内点"; "横拉杆外点"; "轮心"; "轮轴外向点"];
+schema.Anchors = [1 2 4 5 7];
+schema.Joints = [3 3 6 6 8];
+schema.Moving = [3 6 8 9 10];
+schema.Links = [1 3; 2 3; 4 6; 5 6; 7 8; 3 6];
+end

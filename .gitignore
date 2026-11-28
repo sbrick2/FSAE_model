@@ -1,0 +1,47 @@
+# 公开版本工程：忽略仿真结果、缓存与本机工具产物。
+# data/、trackdata/、resources/project/ 不再按目录或扩展名排除。
+
+# 仿真与测试结果：保留目录说明和占位文件，不纳入生成的结果。
+**/results/**
+!**/results/**/
+!**/results/**/README.md
+!**/results/**/.gitkeep
+# 性能验证使用的完整项目副本。
+/results/time_domain_performance/validation_workspace/
+/results/driver_rebuild/
+coverage/
+test-results/
+
+# Simulink / MATLAB 生成的缓存和代码。
+cache/
+codegen/
+slprj/
+sck/
+*_rtw/
+*.slxc
+
+# 编辑器自动保存、模型版本迁移备份和临时文件。
+*.asv
+*.autosave
+*.slx.r20??[ab]
+*.mdl.r20??[ab]
+*.sldd.r20??[ab]
+*.tmp
+*.temp
+*.swp
+*.swo
+apps/FSAERaceReplayApp.m.backup
+tools/ffmpeg/
+~$*
+
+# 本机 MATLAB 首选项和工具会话产物。
+/.matlab_prefs_codex/
+/.satk/
+/.codex/
+/.codex_docx_qa/
+/.agents/
+
+# 操作系统目录元数据。
+.DS_Store
+Thumbs.db
+desktop.ini

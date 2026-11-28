@@ -1,0 +1,22 @@
+FSAE Vehicle Simulation Project
+Copyright 2026 Contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+See the LICENSE file in the repository root for the full license text.
+
+Scope of Open-Source License
+----------------------------
+The Apache License 2.0 applies to the original MATLAB scripts, Simulink model
+topologies, simulation tooling, apps, and documentation authored in this
+repository.
+
+Third-Party Data and Reference Baselines
+----------------------------------------
+1. FSAE Tire Test Consortium (TTC) / Calspan data are proprietary to TTC
+   members and are not redistributed in public releases of this project.
+   Users who supply their own TTC datasets and publish or present results
+   must acknowledge Calspan and the FSAE TTC in accordance with TTC terms.
+2. Manufacturer datasheets and proprietary component maps (motors, cells,
+   dampers) and team-specific competition documents are excluded from public
+   releases. Built-in reference defaults are provided solely for software
+   verification and demonstration and do not represent a validated racecar.
