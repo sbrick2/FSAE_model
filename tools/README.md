@@ -36,10 +36,16 @@ replayApp = launchFSAERaceReplay();
 
 ## 公开仓库导出
 
-运行 [exportPublicRelease.ps1](exportPublicRelease.ps1) 可将干净的工程源码与基准数据导出到新的公开目录：
+首次建仓时运行 [exportPublicRelease.ps1](exportPublicRelease.ps1) 生成干净目录并初始化 Git：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\exportPublicRelease.ps1 -Destination E:\FSAE_Simulation_Public -InitializeGit
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\exportPublicRelease.ps1 -Destination E:\FSAE_model_public -InitializeGit
+```
+
+后续向已存在的公开仓库同步更新时，改用 `-SyncExistingRepo` 保留 `.git` 历史并更新工作区文件，确认 `git status` 后正常提交推送：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\exportPublicRelease.ps1 -Destination E:\FSAE_model_public -SyncExistingRepo
 ```
 
 可选参数包括 `-RunTests`（在导出目录跑一次快速单元测试）、`-ExcludeFittedTireData`（同时排除拟合后的 `TireModelData.mat` 与 `TireRelaxationData.mat`）和 `-IncludeTrackImages`。

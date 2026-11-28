@@ -14,10 +14,13 @@ optionally refreshes MATLAB Project metadata via setupProject(), runs tests,
 and initializes a fresh Git repository.
 
 .EXAMPLE
-.\tools\exportPublicRelease.ps1 -Destination E:\FSAE_Simulation_Public -InitializeGit
+.\tools\exportPublicRelease.ps1 -Destination E:\FSAE_model_public -InitializeGit
 
 .EXAMPLE
-.\tools\exportPublicRelease.ps1 -Destination E:\FSAE_Simulation_Public -RunTests -InitializeGit
+.\tools\exportPublicRelease.ps1 -Destination E:\FSAE_model_public -SyncExistingRepo
+
+.EXAMPLE
+.\tools\exportPublicRelease.ps1 -Destination E:\FSAE_model_public -RunTests -InitializeGit
 #>
 [CmdletBinding()]
 param(
@@ -25,6 +28,7 @@ param(
     [string]$Destination,
 
     [switch]$Force,
+    [switch]$SyncExistingRepo,
     [switch]$IncludeTrackImages,
     [switch]$ExcludeFittedTireData,
     [switch]$SkipProjectRefresh,
@@ -35,6 +39,10 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+if ($SyncExistingRepo -and $InitializeGit) {
+    throw "-SyncExistingRepo and -InitializeGit cannot be used together; -SyncExistingRepo preserves the existing .git repository."
+}
+
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $destFull = [System.IO.Path]::GetFullPath($Destination)
 
@@ -43,16 +51,30 @@ if ($destFull.Equals($repoRoot, [System.StringComparison]::OrdinalIgnoreCase) -o
     throw "Destination '$destFull' must be outside source repository '$repoRoot'."
 }
 
-if (Test-Path -LiteralPath $destFull) {
+if ($SyncExistingRepo) {
+    if (-not (Test-Path -LiteralPath $destFull -PathType Container)) {
+        throw "Destination '$destFull' does not exist. Create it first with -InitializeGit before using -SyncExistingRepo."
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $destFull ".git"))) {
+        throw "Destination '$destFull' does not contain a .git directory; cannot use -SyncExistingRepo."
+    }
+    foreach ($item in (Get-ChildItem -LiteralPath $destFull -Force)) {
+        if ($item.Name -ne ".git") {
+            Remove-Item -LiteralPath $item.FullName -Recurse -Force
+        }
+    }
+} elseif (Test-Path -LiteralPath $destFull) {
     $existing = Get-ChildItem -LiteralPath $destFull -Force -ErrorAction SilentlyContinue
     if ($existing -and -not $Force) {
-        throw "Destination '$destFull' already exists and is not empty. Pass -Force to replace it."
+        throw "Destination '$destFull' already exists and is not empty. Pass -Force to replace it, or -SyncExistingRepo to update an existing Git checkout."
     }
     if ($existing) {
         Remove-Item -LiteralPath $destFull -Recurse -Force
     }
 }
-New-Item -ItemType Directory -Path $destFull -Force | Out-Null
+if (-not (Test-Path -LiteralPath $destFull)) {
+    New-Item -ItemType Directory -Path $destFull -Force | Out-Null
+}
 
 $excludedDirRelPaths = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::OrdinalIgnoreCase)
 @(
@@ -220,3 +242,12 @@ Write-Host "Public release export complete:"
 Write-Host "  Destination : $destFull"
 Write-Host "  Copied files: $copiedFiles"
 Write-Host "  Payload size: $totalMB MB (excluding .git and cache)"
+
+if ($SyncExistingRepo) {
+    $gitCmd = Get-Command git -ErrorAction SilentlyContinue
+    if ($gitCmd) {
+        Write-Host ""
+        Write-Host "Existing repository status (review before committing):"
+        & $gitCmd.Source -C $destFull status -s
+    }
+}

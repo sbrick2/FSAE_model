@@ -30,7 +30,7 @@
 | [tools/README.md](tools/README.md) | App 启动器和开发工具 |
 
 ```text
-FSAE_Simulation/
+FSAE_model/
 ├── README.md                         # 总导航
 ├── PROJECT_STRUCTURE.md              # 工程结构地图
 ├── GETTING_STARTED.md                # 工程与 App 入口

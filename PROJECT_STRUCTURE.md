@@ -7,7 +7,7 @@
 ## 工程目录树
 
 ```text
-FSAE_Simulation/
+FSAE_model/
 ├── FSAE_Simulation.prj                # MATLAB Project 入口
 ├── README.md / PROJECT_STRUCTURE.md / GETTING_STARTED.md
 ├── LICENSE / NOTICE
